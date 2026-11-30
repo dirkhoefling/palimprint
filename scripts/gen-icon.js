@@ -1,4 +1,6 @@
-// Generates resources/icon.png (256x256) without any image dependencies.
+// Generates resources/icon.png (1024x1024) without any image dependencies.
+// macOS builds need at least 512x512; all measurements below are designed on a
+// 256 grid and scaled by K.
 // Simple viewfinder-style icon: gradient rounded square + corner brackets + lens ring.
 const zlib = require('zlib')
 const fs = require('fs')
@@ -44,7 +46,8 @@ function encodePNG(width, height, rgba) {
   return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND', Buffer.alloc(0))])
 }
 
-const S = 256
+const S = 1024
+const K = S / 256 // scale from the 256px design grid
 const rgba = Buffer.alloc(S * S * 4)
 
 function setPx(x, y, r, g, b, a) {
@@ -61,7 +64,7 @@ function setPx(x, y, r, g, b, a) {
   rgba[i + 3] = Math.round(outA * 255)
 }
 
-const CORNER = 52
+const CORNER = 52 * K
 function insideRoundedSquare(x, y, margin) {
   const lo = margin
   const hi = S - 1 - margin
@@ -77,7 +80,7 @@ function insideRoundedSquare(x, y, margin) {
 // background gradient (indigo -> violet, diagonal)
 for (let y = 0; y < S; y++) {
   for (let x = 0; x < S; x++) {
-    if (!insideRoundedSquare(x, y, 8)) continue
+    if (!insideRoundedSquare(x, y, 8 * K)) continue
     const t = (x + y) / (2 * S)
     const r = Math.round(0x63 + (0x8b - 0x63) * t)
     const g = Math.round(0x66 + (0x5c - 0x66) * t)
@@ -87,9 +90,9 @@ for (let y = 0; y < S; y++) {
 }
 
 // viewfinder corner brackets
-const B = 14 // thickness
-const L = 58 // arm length
-const M = 42 // inset from edge
+const B = 14 * K // thickness
+const L = 58 * K // arm length
+const M = 42 * K // inset from edge
 function bracket(px, py, dirX, dirY) {
   for (let i = 0; i < L; i++) {
     for (let w = 0; w < B; w++) {
@@ -108,8 +111,8 @@ const C = (S - 1) / 2
 for (let y = 0; y < S; y++) {
   for (let x = 0; x < S; x++) {
     const d = Math.sqrt((x - C) * (x - C) + (y - C) * (y - C))
-    if (d >= 34 && d <= 46) setPx(x, y, 255, 255, 255, 240)
-    if (d <= 18) setPx(x, y, 255, 255, 255, 240)
+    if (d >= 34 * K && d <= 46 * K) setPx(x, y, 255, 255, 255, 240)
+    if (d <= 18 * K) setPx(x, y, 255, 255, 255, 240)
   }
 }
 
