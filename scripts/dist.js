@@ -25,6 +25,8 @@ const version = `${major}.${minor}.${commitCount}`
 console.log(`Packaging ${pkg.name} ${version} (${commit}) for ${platform}`)
 execSync('npx electron-vite build', { cwd: root, stdio: 'inherit' })
 execSync(
-  `npx electron-builder --${platform} -c.extraMetadata.version=${version} -c.extraMetadata.commit=${commit}`,
+  // --publish never: releases are created by .github/workflows/release.yml,
+  // electron-builder must not try to publish on its own when it detects CI.
+  `npx electron-builder --${platform} --publish never -c.extraMetadata.version=${version} -c.extraMetadata.commit=${commit}`,
   { cwd: root, stdio: 'inherit' }
 )

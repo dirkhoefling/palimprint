@@ -47,6 +47,32 @@ Windows builds are unsigned by default; set `CSC_IDENTITY_AUTO_DISCOVERY=false`
 if electron-builder attempts code-sign discovery. `dist/win-unpacked/` contains a
 directly runnable build even when the installer step fails.
 
+## Releasing
+
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) on Windows,
+macOS and Linux runners and attached to a **draft** GitHub release.
+
+1. Commit everything that belongs in the release and push `main`.
+2. Work out the version: `<major>.<minor>` from `package.json` plus the commit count
+   (`git rev-list --count HEAD`), e.g. `1.0.5`.
+3. Tag and push the tag:
+
+   ```sh
+   git tag v1.0.5
+   git push origin v1.0.5
+   ```
+
+4. Wait for the *Release* workflow, then open the draft under *Releases*, edit the
+   generated notes and click **Publish release**.
+
+The workflow fails if the tag does not match the computed version, so a release
+can never carry a version that differs from the app's About page. To bump
+major/minor, change `version` in `package.json` (keep the patch at `0`).
+
+Installers are unsigned: Windows shows a SmartScreen warning on first launch
+(*More info → Run anyway*); macOS requires allowing the app in *System Settings →
+Privacy & Security*. The macOS build is Apple Silicon only (`macos-latest`).
+
 ## Licenses / About page
 
 After adding, removing or upgrading dependencies, regenerate the license data
