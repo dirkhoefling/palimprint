@@ -30,9 +30,14 @@ can be moved or changed when you reopen it later. Flattened PNG export included.
 
 ## Installation
 
-Grab the installer for your platform from the releases page, or build from source (below).
-Development currently happens on Windows; Linux (AppImage) and macOS (dmg) build targets are
-configured but less battle-tested.
+Grab the installer for your platform from the
+[releases page](https://github.com/dirkhoefling/palimprint/releases), or build from source
+(below). Development currently happens on Windows; Linux (AppImage) and macOS (dmg) builds
+are produced by the same release pipeline but are less battle-tested.
+
+**Uninstalling:** on Windows use *Settings → Apps → Installed apps → Palimprint → Uninstall*
+(the installer registers a regular uninstaller); on macOS delete the app from *Applications*;
+for the AppImage delete the file. Your captures in `Pictures/Palimprint` are kept.
 
 ## Usage
 
@@ -86,6 +91,25 @@ Configure a provider under *Hotkeys & Settings → AI text recognition*:
 configured. The app sends nothing anywhere else. API keys are stored locally in your user
 profile, encrypted with the operating system's credential protection (DPAPI on Windows,
 Keychain on macOS, the secret service / KWallet on Linux).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org) *(application pending - current releases are
+unsigned)*.
+
+- Committers and reviewers: [Dirk Höfling](https://github.com/dirkhoefling)
+- Approvers: [Dirk Höfling](https://github.com/dirkhoefling)
+
+Signed binaries are built only by the [release workflow](.github/workflows/release.yml) from
+the source code in this repository, and every signing request is approved manually.
+
+**Privacy policy:** this program will not transfer any information to other networked
+systems unless specifically requested by the user or the person installing or operating it.
+The only network feature is the optional AI text extraction: when you use it, the selected
+image region is sent to the provider you configured, under that provider's privacy policy
+([Anthropic](https://www.anthropic.com/legal/privacy), [OpenAI](https://openai.com/policies/privacy-policy)
+or the CLI tool you chose).
 
 ## Development
 
