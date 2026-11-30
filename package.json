@@ -1,0 +1,66 @@
+{
+  "name": "palimprint",
+  "version": "1.0.0",
+  "description": "Hotkey-driven screenshot capture and annotation tool with editable SVG documents",
+  "main": "./out/main/index.js",
+  "author": "Dirk Höfling",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "postinstall": "node scripts/gen-icon.js",
+    "dist:win": "node scripts/dist.js win",
+    "dist:mac": "node scripts/dist.js mac",
+    "dist:linux": "node scripts/dist.js linux"
+  },
+  "dependencies": {
+    "konva": "^9.3.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-konva": "^18.2.10"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "de.dirkhoefling.palimprint",
+    "productName": "Palimprint",
+    "files": [
+      "out/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "license": "LICENSE"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "resources/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "resources/icon.png",
+      "category": "Utility"
+    }
+  }
+}
