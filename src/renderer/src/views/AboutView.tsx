@@ -7,6 +7,7 @@ import {
   APP_VERSION,
   OSS_LICENSES
 } from '../licenses'
+import { REPO_URL } from '../../../shared/constants'
 
 function envVersion(pattern: RegExp): string {
   return pattern.exec(navigator.userAgent)?.[1] ?? '?'
@@ -70,6 +71,16 @@ export default function AboutView(): React.JSX.Element {
           </button>
         </p>
         {expanded === '__app__' && <pre className="oss-text app-license">{APP_LICENSE_TEXT}</pre>}
+        <p>
+          Source code and releases:{' '}
+          <button
+            className="link-btn"
+            onClick={() => void window.api.openRepo()}
+            title="Open in your browser"
+          >
+            {REPO_URL.replace(/^https:\/\//, '')}
+          </button>
+        </p>
         <p className="settings-hint">
           Running on Electron {electronVersion} (Chromium {chromeVersion})
         </p>

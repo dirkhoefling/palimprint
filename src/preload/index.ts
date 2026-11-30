@@ -7,6 +7,7 @@ const api: Api = {
   hotkeyStatus: () => ipcRenderer.invoke('hotkey-status'),
   appVersion: () => ipcRenderer.invoke('app-version'),
   appIsPackaged: () => ipcRenderer.invoke('app-is-packaged'),
+  openRepo: () => ipcRenderer.invoke('open-repo'),
   captureNow: (mode: CaptureMode, action: CaptureAction) =>
     ipcRenderer.invoke('capture-now', mode, action),
   overlayData: (sessionId: string, idx: number) =>

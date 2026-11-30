@@ -68,6 +68,8 @@ export interface Api {
   appVersion(): Promise<string>
   /** True in installed builds, false when running from source (dev mode). */
   appIsPackaged(): Promise<boolean>
+  /** Opens the project's GitHub page (REPO_URL) in the default browser. */
+  openRepo(): Promise<void>
   captureNow(mode: CaptureMode, action: CaptureAction): Promise<void>
   overlayData(sessionId: string, idx: number): Promise<{ dataURL: string } | null>
   overlayReady(sessionId: string, idx: number): Promise<void>

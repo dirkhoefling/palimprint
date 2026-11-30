@@ -30,6 +30,7 @@ import {
   libraryDir
 } from './library'
 import type { AppSettings, CaptureAction, CaptureData, CaptureMode, RectSel } from '../shared/types'
+import { REPO_URL } from '../shared/constants'
 
 let mainWindow: BrowserWindow | null = null
 let tray: Tray | null = null
@@ -346,6 +347,8 @@ function setupIpc(): void {
   })
 
   ipcMain.handle('app-is-packaged', () => app.isPackaged)
+
+  ipcMain.handle('open-repo', () => shell.openExternal(REPO_URL))
 
   ipcMain.handle('ocr-image', (_e, dataURL: string) => ocrImage(dataURL))
 
